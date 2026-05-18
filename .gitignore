@@ -1,0 +1,8 @@
+node_modules/
+.next/
+dist/
+target/
+.env
+.env.local
+*.wasm
+prisma/migrations/dev

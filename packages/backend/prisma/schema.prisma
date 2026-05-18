@@ -1,0 +1,20 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Transfer {
+  id         String   @id @default(cuid())
+  sender     String
+  recipient  String
+  assetCode  String
+  amount     String
+  status     String   @default("pending")
+  contractId String?
+  escrowId   Int?
+  createdAt  DateTime @default(now())
+}
